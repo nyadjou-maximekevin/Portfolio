@@ -24,6 +24,13 @@ interface Projet {
 export class Projects {
   projets: Projet[] = [
     {
+      titre: 'FoodSquare, site de restaurant',
+      description:
+        'Site vitrine et commande en ligne pour un fast-food du Douala Grand Mall : carte avec recherche, panier, commande envoyée sur WhatsApp, horaires en temps réel et SEO.',
+      stack: ['Angular', 'Signals', 'SCSS', 'TypeScript'],
+      code: 'https://github.com/nyadjou-maximekevin/foodsquare-angular',
+    },
+    {
       titre: 'Gestion de dépenses',
       description:
         'Application Full Stack en ligne : authentification JWT, suivi des dépenses par mois et catégorie, statistiques calculées en SQL et graphiques.',
