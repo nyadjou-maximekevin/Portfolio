@@ -28,7 +28,7 @@ export class Projects {
       description:
         'Site vitrine et commande en ligne pour un fast-food du Douala Grand Mall : carte avec recherche, panier, commande envoyée sur WhatsApp, horaires en temps réel et SEO.',
       stack: ['Angular', 'Signals', 'SCSS', 'TypeScript'],
-      code: 'https://github.com/nyadjou-maximekevin/foodsquare-angular',
+      code: 'https://github.com/nyadjou-maximekevin/Site-Vitrine-FOODSQUARE-',
     },
     {
       titre: 'Gestion de dépenses',
