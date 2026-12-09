@@ -1,59 +1,68 @@
-# PortfolioKevin
+# Portfolio, Maxime Nyadjou
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+Mon portfolio de développeur Full Stack : présentation, projets, compétences et contact, sur une seule page
+responsive et animée.
 
-## Development server
+## Sections
 
-To start a local development server, run:
+- **Accueil** : présentation, spécialité et technologies principales
+- **Projets** : cartes avec description, technologies, liens vers le code et la démo, badge « En cours »
+  pour les projets non terminés, halo lumineux qui suit le curseur
+- **Compétences** : technologies par domaine (frontend, backend, base de données…) avec leur niveau de maîtrise
+- **Contact** : email, LinkedIn, GitHub et formulaire qui prépare le message dans la messagerie du visiteur
 
-```bash
-ng serve
-```
+## Stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| Partie | Technologies |
+|---|---|
+| Frontend | Angular 21 (composants standalone, signals, nouveau control flow), formulaires template-driven |
+| Style | SCSS, animations CSS |
+| Tests | Vitest |
+| Hébergement | Vercel |
 
-## Code scaffolding
+## Choix techniques
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Une seule source pour les infos personnelles** : nom, titre, email et liens sont dans `src/app/profile.ts`
+  et réutilisés dans tout le site.
+- **Projets décrits par des données** : ajouter un projet revient à ajouter un objet dans
+  `src/app/components/projects/projects.ts`. Les boutons « Code » et « Démo » n'apparaissent que si le lien existe.
+- **Animations à l'apparition** : la directive `appReveal` s'appuie sur `IntersectionObserver` pour animer
+  les éléments quand ils entrent à l'écran, avec un délai réglable pour les effets en cascade.
+- **Navigation** : la barre de menu indique la section en cours, change d'aspect au défilement et devient
+  un menu déroulant sur mobile.
+- **Pas de serveur** : le formulaire de contact ouvre la messagerie du visiteur (`mailto:`) avec le sujet
+  et le message déjà remplis.
 
-```bash
-ng generate component component-name
-```
+## Lancer le projet
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Prérequis : Node.js 20.19+ (ou 22.12+) et npm.
 
 ```bash
-ng test
+git clone https://github.com/nyadjou-maximekevin/Portfolio.git
+cd Portfolio
+npm install
+npm start      # http://localhost:4200
+npm run build  # version de production dans dist/portfolio-kevin/browser
+npm test
 ```
 
-## Running end-to-end tests
+## Structure
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```
+src/app/
+├── components/
+│   ├── navbar/     barre de navigation
+│   ├── hero/       présentation
+│   ├── projects/   liste des projets
+│   ├── skills/     compétences
+│   ├── contact/    coordonnées et formulaire
+│   ├── footer/
+│   └── icon/       icônes SVG
+├── profile.ts            infos personnelles
+└── reveal.directive.ts   animation à l'apparition
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Auteur
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Maxime Nyadjou**, développeur Full Stack Angular / NestJS
+[GitHub](https://github.com/nyadjou-maximekevin) · [LinkedIn](https://www.linkedin.com/in/maxime-nyadjou-a55765396)
